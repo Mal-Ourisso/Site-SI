@@ -1,0 +1,484 @@
+:root {
+  --border-light: #eaedf2;
+  --border-dark: #ced4da;
+  --bg-light: #f8fafc;
+  --bg-gray: #f8f9fa;
+  --color-primary: #1351b4;
+  --color-text: #4b5563;
+}
+
+.flex-1 {
+  flex: 1;
+}
+.w-100 {
+  width: 100%;
+}
+.mb-20 {
+  margin-bottom: 20px;
+}
+.capitalize {
+  text-transform: capitalize;
+}
+
+/* ESTRUTURA GERAL E BARRAS */
+.admin-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: sans-serif;
+}
+
+.admin-top-bar,
+.admin-section-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.admin-top-bar {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: 1rem;
+}
+
+.admin-collections-nav,
+.admin-card-actions,
+.admin-form-actions,
+.admin-form-paired-row,
+.admin-form-file-container,
+.admin-icon-wrapper,
+.admin-form-paired-subrow-inputs {
+  display: flex;
+  gap: 15px;
+}
+
+.admin-collections-nav {
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.admin-card-actions {
+  border-top: 1px solid var(--border-light);
+  padding-top: 0.75rem;
+  gap: 0.5rem;
+}
+.admin-form-actions {
+  margin-top: 25px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.25rem;
+}
+.admin-icon-wrapper {
+  align-items: center;
+  width: 100%;
+}
+
+/* CARDS PRINCIPAIS */
+.admin-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-card-custom {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+}
+
+.admin-card-field {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+.admin-card-value {
+  margin-top: 0.25rem;
+  color: var(--color-text);
+  word-break: break-all;
+}
+.admin-card-value.is-array {
+  max-height: none;
+  overflow: visible;
+}
+
+/* PRÉ-VISUALIZAÇÕES (IMAGEM, COR, ÍCONE) */
+.admin-card-img-preview,
+.admin-img-preview {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.admin-img-preview {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.admin-card-icon-preview,
+.admin-icon-preview {
+  font-size: 24px;
+  color: var(--color-primary);
+}
+.admin-icon-preview {
+  width: 30px;
+  text-align: center;
+  color: inherit;
+}
+
+.admin-card-color-box {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  display: inline-block;
+}
+.admin-card-color-box-small {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #000;
+  display: inline-block;
+}
+.admin-color-input {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* MODAL E FORMULÁRIOS */
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0; /* Substitui top/left/width/height */
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.admin-modal-content {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.admin-modal-title {
+  margin: 0 0 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.5rem;
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.25rem;
+}
+.admin-form-paired-row .admin-form-group,
+.admin-sub-item-group {
+  margin-bottom: 0;
+}
+.admin-sub-item-group {
+  margin-bottom: 15px;
+}
+
+.admin-form-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1a1a1a;
+}
+.sub-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: normal;
+}
+
+.admin-form-input,
+.admin-form-textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.admin-form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.admin-form-checkbox {
+  transform: scale(1.5);
+  margin: 8px 0 0 8px;
+  align-self: flex-start;
+}
+
+.admin-file-actions .br-button.danger {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  white-space: nowrap;
+}
+
+.admin-file-actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.admin-file-actions .admin-btn-icon {
+  margin-right: 8px !important;
+  margin-bottom: 0 !important;
+}
+
+.admin-file-label {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: var(--bg-light);
+  border: 2px dashed #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #64748b;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+.admin-file-label:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #475569;
+}
+
+/* ARRAYS E PAREADOS */
+.admin-card-array-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.admin-card-array-item {
+  background: var(--bg-gray);
+  border: 1px solid var(--border-dark);
+  border-left: 4px solid var(--color-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+.admin-form-paired-container {
+  margin-bottom: 15px;
+  border: 1px dashed var(--border-dark);
+  padding: 1rem;
+  border-radius: 6px;
+  background: #fdfdfd;
+}
+
+.main-paired-label {
+  font-size: 1rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 0.25rem;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.admin-card-value-paired {
+  margin-top: 0.25rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  background: var(--bg-gray);
+  padding: 0.5rem;
+  border-radius: 4px;
+  border-left: 3px solid var(--color-primary);
+  display: block;
+}
+
+.paired-badge-label {
+  font-weight: 600;
+  color: #1d2d44;
+}
+.paired-badge-separator {
+  color: var(--border-dark);
+  margin: 0 0.5rem;
+}
+
+/* CONTAINERS DE ARRAY E BOTOES GOVBR-DS OVERRIDE */
+.admin-array-field-wrapper,
+.admin-form-array-container,
+.admin-form-array-actions,
+.admin-form-paired-subrow {
+  display: block !important;
+  height: auto !important;
+}
+
+.admin-array-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+  display: block;
+  margin-bottom: 15px;
+}
+.admin-form-array-container {
+  border: 1px solid var(--border-dark);
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: #e9ecef;
+  margin-top: 0.5rem;
+}
+.admin-form-array-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+.admin-form-array-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #adb5bd;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  height: auto !important;
+}
+.admin-form-array-item-wrapper {
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: var(--bg-light);
+}
+
+.admin-form-array-actions {
+  margin-top: 1.25rem !important;
+  padding-top: 1rem !important;
+  border-top: 1px solid #adb5bd;
+  clear: both !important;
+}
+
+/* BOTÕES CUSTOMIZADOS */
+.admin-btn-remove-circle {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+.admin-btn-remove-abs {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+}
+.admin-btn-add-rect {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 4px !important;
+}
+.admin-btn-remove-circle i,
+.admin-btn-add-rect i,
+.admin-btn-icon {
+  margin: 0 !important;
+}
+.admin-btn-icon {
+  margin-right: 0.5rem !important;
+}
+
+/* Sub-itens de listas (disciplinas e projetos) */
+.form-sub-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+/* Variante em coluna (para projetos com textarea) */
+.form-sub-item--coluna {
+  flex-direction: column;
+  border-left: 3px solid #1351b4;
+  padding-left: 12px;
+  margin-bottom: 12px;
+}
+
+.form-sub-item input,
+.form-sub-item textarea {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.form-sub-item textarea {
+  resize: vertical;
+  width: 100%;
+}
+
+.btn-remover-sub {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-remover-sub:hover {
+  background: #c0392b;
+}
+
+.btn-adicionar-sub {
+  background: none;
+  border: 1px dashed #1351b4;
+  color: #1351b4;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.btn-adicionar-sub:hover {
+  background: #eaf0fb;
+}
+
+.label-obs {
+  font-size: 0.75rem;
+  color: #888;
+  font-weight: normal;
+}
+
+.no-board{
+  border: none;
+}

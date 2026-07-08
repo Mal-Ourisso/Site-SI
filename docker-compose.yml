@@ -1,0 +1,9 @@
+services:
+  painel-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: site-si
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
